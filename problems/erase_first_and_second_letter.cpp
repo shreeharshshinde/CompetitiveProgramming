@@ -17,22 +17,21 @@ void solve()
     string s;
     cin >> s;
 
-    vector<bool> seen(26, false);
-    ll distinct_count = 0;
-    ll total_distinct_strings = 0;
+    vector<bool> visited(26, false);
+    ll ans = 0;
+    int distincts = 0;
 
-    for (int i = 0; i < n; i++)
+    for (char c : s)
     {
-        if (!seen[s[i] - 'a'])
+        if (!visited[c - 'a'])
         {
-            seen[s[i] - 'a'] = true;
-            distinct_count++;
+            visited[c - 'a'] = true;
+            distincts++;
         }
-
-        total_distinct_strings += distinct_count;
+        ans += distincts;
     }
 
-    cout << total_distinct_strings << "\n";
+    cout << ans << "\n";
 }
 
 int main()
